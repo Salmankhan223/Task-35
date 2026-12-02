@@ -1,0 +1,29 @@
+
+const mongoose = require("mongoose");
+
+const workoutSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: [true, "Please enter a workout title"],
+      trim: true,
+    },
+
+    load: {
+      type: Number,
+      required: [true, "Please enter the load"],
+      min: [0, "Load cannot be negative"],
+    },
+
+    reps: {
+      type: Number,
+      required: [true, "Please enter the reps"],
+      min: [1, "Reps must be at least 1"],
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+module.exports = mongoose.model("Workout", workoutSchema);
